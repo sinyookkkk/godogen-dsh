@@ -16,7 +16,7 @@
 
 bundle 本身零依赖。真正干活时的环境由 agent 按 skill 里的 `Setup` 章节现场安装：
 
-- **Python 3 + pip 包**：`pip install -U -r skills/asset-gen/scripts/requirements.txt`（openai、xai-sdk、google-genai、requests、numpy、pillow）。
+- **Python 3 + pip 包**：`pip install -U -r skills/asset-gen/scripts/requirements.txt`（openai、xai-sdk、google-genai、requests、numpy、pillow）。装之前 `asset_gen.py` 连 `--help` 都跑不起来——它在模块顶层 `import xai_sdk`，缺包时直接 `ModuleNotFoundError`。这是上游行为，不是插件坏了；先按上面那条命令装依赖。已在 Windows / Python 3.12 上用干净 venv 验证：6 个包全部有 `cp312-win_amd64` 轮子（含 `xai-sdk` 1.21、`grpcio`、`aiohttp`），装完 `asset_gen.py --help` 正常列出 `image / batch / video / speech / voice / music` 六个子命令。
 - **ffmpeg**：录视频与合成音轨时需要。
 - **Blender**：只有在需要精确建模时才装。
 - **`godogen_assets`**：本地免费生成 3D/音频，需要 NVIDIA GPU、约 130 GB 磁盘和 Hugging Face token；不装就走付费 API。
