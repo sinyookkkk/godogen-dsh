@@ -58,9 +58,16 @@ check(
 )
 
 // -------------------------------------------------------------- hash block
+const BEGIN = '<!-- hashes:begin -->'
+const END = '<!-- hashes:end -->'
 const text = readFileSync(UPSTREAM, 'utf8')
-const block = /```\n([\s\S]*?)```\n$/.exec(text)
-const rows = (block ? block[1] : '')
+const begin = text.indexOf(BEGIN)
+const end = text.indexOf(END)
+check(begin !== -1 && end > begin, 'UPSTREAM.md: the hash markers are missing')
+const block = begin !== -1 && end > begin ? text.slice(begin + BEGIN.length, end) : ''
+const fenced = /```\n([\s\S]*?)```/.exec(block)
+if (!update) check(block !== '' && fenced !== null, 'UPSTREAM.md: the hash markers hold no fenced block')
+const rows = (fenced ? fenced[1] : '')
   .split('\n')
   .filter((line) => line.trim() !== '')
   .map((line) => {
@@ -76,10 +83,13 @@ const actual = new Map(
 const rendered = copied.map((file) => `${actual.get(file)}  ${file}`).join('\n')
 
 if (update) {
-  const next = block ? text.replace(/```\n[\s\S]*?```\n$/, `\`\`\`\n${rendered}\n\`\`\`\n`) : null
-  check(next !== null, 'UPSTREAM.md: no fenced hash block to update')
+  const next =
+    begin !== -1 && end > begin
+      ? `${text.slice(0, begin + BEGIN.length)}\n\`\`\`\n${rendered}\n\`\`\`\n${text.slice(end)}`
+      : null
+  check(next !== null, 'UPSTREAM.md: no hash markers to update')
   if (next !== null) writeFileSync(UPSTREAM, next)
-  else failures.push('UPSTREAM.md: add a fenced hash block first')
+  else failures.push('UPSTREAM.md: add the hash markers first')
 } else {
   check(rows.length === copied.length, `UPSTREAM.md: ${rows.length} hashes for ${copied.length} files`)
   for (const row of rows) {
