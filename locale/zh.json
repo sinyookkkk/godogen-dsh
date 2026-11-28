@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Godogen 游戏构建",
+    "description": "用 agent 做游戏、预告片和交互式 3D：Godot、Bevy、Babylon.js、three.js 与 HTML 的引擎选型和无头截图/录制，以及图像、3D、音频素材生成。",
+    "detail": "docs/DETAIL.md"
+  }
+}

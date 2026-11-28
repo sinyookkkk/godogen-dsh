@@ -1,0 +1,7 @@
+# Store LF and check out LF everywhere: the two upstream skill trees are pinned
+# by SHA-256 in UPSTREAM.md, so a checkout must not rewrite their line endings.
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.mjs text eol=lf
+*.svg text eol=lf

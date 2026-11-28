@@ -1,0 +1,9 @@
+# godogen-dsh bundle layer.
+#
+# Installing this package appends it to `dsh.profile.bundles`; the loader then
+# applies this patch, which mounts the package once on the host plane. The skill
+# registry is global there, so every agent preset sees `engine-guide`,
+# `asset-gen` and (on Windows) `godogen-windows`.
+- insert:
+    - id: godogen-dsh
+      name: 'godogen-dsh'

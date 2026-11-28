@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Godogen",
+    "description": "Build games, trailers and interactive 3D with an agent: engine choice and headless capture for Godot, Bevy, Babylon.js, three.js and HTML, plus image, 3D and audio asset generation.",
+    "detail": "docs/DETAIL.md"
+  }
+}

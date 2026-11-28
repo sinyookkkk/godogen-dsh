@@ -1,0 +1,34 @@
+{
+  "name": "godogen-dsh",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Godogen engine-guide and asset-gen skills for DeepSeek Harness",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.3-alpha.2 <0.3.0"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "UPSTREAM.md",
+    "UPSTREAM-LICENSE.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
