@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Remove `private: true` from the root manifest so the plugin-market index generator can list
+  the repository as a Git source. No npm publish is implied.
+
 ## 0.1.0
 
 - First bundle: `engine-guide` and `asset-gen` from htdt/godogen at commit `07eaa1d`, copied verbatim.

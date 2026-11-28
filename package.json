@@ -1,7 +1,6 @@
 {
   "name": "godogen-dsh",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Godogen engine-guide and asset-gen skills for DeepSeek Harness",
   "exports": {
