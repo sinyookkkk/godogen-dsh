@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - Remove `private: true` from the root manifest so the plugin-market index generator can list
   the repository as a Git source. No npm publish is implied.
+- Record the Windows check of the `asset-gen` Python requirements in `docs/DETAIL.md`.
 
 ## 0.1.0
 
